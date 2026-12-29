@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 430" width="1280" height="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="430" rx="18" fill="url(#bg2)"/>
+  <rect x="1" y="1" width="1278" height="428" rx="18" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <text x="48" y="54" fill="#F8FAFC" font-size="25" font-weight="700">SubRoformer-Eco — Production Fine-Tuning &amp; Release Pipeline</text>
+  <text x="48" y="80" fill="#94A3B8" font-size="13.5">Commercially permissive CC-BY-4.0 fine-tuning · 2× Tesla T4 (sm_75) FP16 DDP · Zero-Regression Ramen Model Soup</text>
+
+  <!-- Stage cards -->
+  <g>
+    <!-- 1 -->
+    <rect x="48" y="128" width="212" height="196" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="66" y="156" fill="#38BDF8" font-size="11" font-weight="700">STAGE 1 · CPU ONLY</text>
+    <text x="66" y="182" fill="#F8FAFC" font-size="16" font-weight="700">FgF Diamond Prep</text>
+    <text x="66" y="210" fill="#CBD5E1" font-size="11.5">• Strict CC-BY-4.0 allowlist</text>
+    <text x="66" y="232" fill="#CBD5E1" font-size="11.5">• Bronze/Silver/Gold drop</text>
+    <text x="66" y="254" fill="#CBD5E1" font-size="11.5">• O(1) tar byte-offset seek</text>
+    <text x="66" y="276" fill="#CBD5E1" font-size="11.5">• VocalSet, GuitarSet,</text>
+    <text x="76" y="294" fill="#CBD5E1" font-size="11.5">CSTR VCTK, Slakh2100</text>
+    <rect x="64" y="340" width="180" height="28" rx="14" fill="#0C4A6E"/>
+    <text x="154" y="358" fill="#7DD3FC" font-size="11" font-weight="600" text-anchor="middle">0.00h GPU · Gate G2 PASS</text>
+
+    <!-- Arrow -->
+    <line x1="260" y1="226" x2="286" y2="226" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- 2 -->
+    <rect x="290" y="128" width="212" height="196" rx="12" fill="#1E293B" stroke="#818CF8" stroke-width="1.6"/>
+    <text x="308" y="156" fill="#A5B4FC" font-size="11" font-weight="700">STAGE 2 · 2× T4 DDP</text>
+    <text x="308" y="182" fill="#F8FAFC" font-size="16" font-weight="700">Turbo Fine-Tuning</text>
+    <text x="308" y="210" fill="#CBD5E1" font-size="11.5">• FP16 + FP32 RMSNorm</text>
+    <text x="308" y="232" fill="#CBD5E1" font-size="11.5">• SDPA Efficient Attention</text>
+    <text x="308" y="254" fill="#CBD5E1" font-size="11.5">• 5-win Complex STFT loss</text>
+    <text x="308" y="276" fill="#CBD5E1" font-size="11.5">• Kiwi LR winner: 3e-5</text>
+    <text x="308" y="298" fill="#CBD5E1" font-size="11.5">• P1 (2750) + P2 (4500)</text>
+    <rect x="306" y="340" width="180" height="28" rx="14" fill="#312E81"/>
+    <text x="396" y="358" fill="#C7D2FE" font-size="11" font-weight="600" text-anchor="middle">0 NaN · ~5.8 GB VRAM/T4</text>
+
+    <!-- Arrow -->
+    <line x1="502" y1="226" x2="528" y2="226" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- 3 -->
+    <rect x="532" y="128" width="212" height="196" rx="12" fill="#1E293B" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="550" y="156" fill="#FCD34D" font-size="11" font-weight="700">STAGE 3 · POLISH</text>
+    <text x="550" y="182" fill="#F8FAFC" font-size="16" font-weight="700">Hard-Case 3C</text>
+    <text x="550" y="210" fill="#CBD5E1" font-size="11.5">• 25% inst-only zero-vocal</text>
+    <text x="550" y="232" fill="#CBD5E1" font-size="11.5">• Bleed weight 0.60 (12×)</text>
+    <text x="550" y="254" fill="#CBD5E1" font-size="11.5">• Reverb + codec roll-off</text>
+    <text x="550" y="276" fill="#CBD5E1" font-size="11.5">• Low-SNR vocal embeds</text>
+    <text x="550" y="298" fill="#CBD5E1" font-size="11.5">• init_scale=2048, eps=1e-7</text>
+    <rect x="548" y="340" width="180" height="28" rx="14" fill="#78350F"/>
+    <text x="638" y="358" fill="#FDE68A" font-size="11" font-weight="600" text-anchor="middle">800 steps · L1 0.00568</text>
+
+    <!-- Arrow -->
+    <line x1="744" y1="226" x2="770" y2="226" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- 4 -->
+    <rect x="774" y="128" width="212" height="196" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+    <text x="792" y="156" fill="#6EE7B7" font-size="11" font-weight="700">STAGE 4 · WINNER ★</text>
+    <text x="792" y="182" fill="#FFFFFF" font-size="16" font-weight="700">Ramen Model Soup</text>
+    <text x="792" y="210" fill="#D1FAE5" font-size="11.5">• 10 food-named blends</text>
+    <text x="792" y="232" fill="#D1FAE5" font-size="11.5">• Cheese → Pizza sweep</text>
+    <text x="792" y="254" fill="#D1FAE5" font-size="11.5">• 0.30 Base + 0.35 P2</text>
+    <text x="802" y="272" fill="#D1FAE5" font-size="11.5">+ 0.35 3C (step 800)</text>
+    <text x="792" y="298" fill="#A7F3D0" font-size="11.5">• 395.4 MB safetensors</text>
+    <rect x="790" y="340" width="180" height="28" rx="14" fill="#047857"/>
+    <text x="880" y="358" fill="#ECFDF5" font-size="11" font-weight="700" text-anchor="middle">Mean 11.65 · WTL 38/0/10</text>
+
+    <!-- Arrow -->
+    <line x1="986" y1="226" x2="1012" y2="226" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- 5 -->
+    <rect x="1016" y="128" width="216" height="196" rx="12" fill="#1E293B" stroke="#2DD4BF" stroke-width="1.6"/>
+    <text x="1034" y="156" fill="#5EEAD4" font-size="11" font-weight="700">STAGE 5 · RELEASE</text>
+    <text x="1034" y="182" fill="#F8FAFC" font-size="16" font-weight="700">ONNX &amp; Benchmark</text>
+    <text x="1034" y="210" fill="#CBD5E1" font-size="11.5">• Native PyTorch FP16 IO</text>
+    <text x="1034" y="232" fill="#CBD5E1" font-size="11.5">• FP16: 187.59 MB (48.98 dB)</text>
+    <text x="1034" y="254" fill="#CBD5E1" font-size="11.5">• INT8 exp: 99.72 MB</text>
+    <text x="1034" y="276" fill="#CBD5E1" font-size="11.5">• 5-model head-to-head</text>
+    <text x="1034" y="298" fill="#CBD5E1" font-size="11.5">• Rust ort + rustfft spec</text>
+    <rect x="1032" y="340" width="184" height="28" rx="14" fill="#115E59"/>
+    <text x="1124" y="358" fill="#99F6E4" font-size="11" font-weight="600" text-anchor="middle">37.69× vs PT CPU · 0 NaN</text>
+  </g>
+
+  <text x="1232" y="406" fill="#475569" font-size="11" text-anchor="end">Pure-code vector diagram · AlbyteECO/SubRoformer-Eco</text>
+</svg>
