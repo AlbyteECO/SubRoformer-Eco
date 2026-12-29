@@ -1,0 +1,115 @@
+{
+  "scoring_sr": 44100,
+  "results": [
+    {
+      "model": "SubRoformer-Eco (Ramen)",
+      "stems": "4-stem",
+      "license": "MIT code / CC-BY-4.0 FT",
+      "size_mb": 395.4,
+      "peak_vram_gb": 0.92,
+      "peak_rss_gb": 1.94,
+      "total_infer_sec": 300.77,
+      "rtf": 1.5038,
+      "vocals_sdr_db": 13.315,
+      "vocals_sdr_ci95": [
+        8.677,
+        16.346
+      ],
+      "vocals_sisdr_db": 18.504,
+      "bass_sdr_db": 16.011,
+      "drums_sdr_db": 19.203,
+      "other_sdr_db": 19.336,
+      "mean_4stem_sdr_db": 16.967,
+      "bleed_dbfs": -82.405,
+      "wtl_vs_ramen": "0/12/0"
+    },
+    {
+      "model": "SubRoformer-B Base (1.4M)",
+      "stems": "4-stem",
+      "license": "MIT code",
+      "size_mb": 395.4,
+      "peak_vram_gb": 0.92,
+      "peak_rss_gb": 1.96,
+      "total_infer_sec": 311.7,
+      "rtf": 1.5585,
+      "vocals_sdr_db": 8.629,
+      "vocals_sdr_ci95": [
+        3.673,
+        15.488
+      ],
+      "vocals_sisdr_db": 17.891,
+      "bass_sdr_db": 15.374,
+      "drums_sdr_db": 18.299,
+      "other_sdr_db": 17.205,
+      "mean_4stem_sdr_db": 14.877,
+      "bleed_dbfs": -82.993,
+      "wtl_vs_ramen": "0/0/12"
+    },
+    {
+      "model": "HTDemucs (v4)",
+      "stems": "4-stem",
+      "license": "MIT code / check weights",
+      "size_mb": 0.0,
+      "peak_vram_gb": 0.54,
+      "peak_rss_gb": 2.48,
+      "total_infer_sec": 44.87,
+      "rtf": 0.2243,
+      "vocals_sdr_db": 0.973,
+      "vocals_sdr_ci95": [
+        -0.042,
+        4.109
+      ],
+      "vocals_sisdr_db": 10.669,
+      "bass_sdr_db": 11.378,
+      "drums_sdr_db": 16.249,
+      "other_sdr_db": 12.787,
+      "mean_4stem_sdr_db": 10.347,
+      "bleed_dbfs": -67.556,
+      "wtl_vs_ramen": "0/0/12"
+    },
+    {
+      "model": "Mel-Band RoFormer (Kim)",
+      "stems": "2-stem",
+      "license": "Permissive vocal ckpt",
+      "size_mb": 0.0,
+      "peak_vram_gb": 1.87,
+      "peak_rss_gb": 3.06,
+      "total_infer_sec": 51.32,
+      "rtf": 0.2566,
+      "vocals_sdr_db": 0.102,
+      "vocals_sdr_ci95": [
+        0.0,
+        9.585
+      ],
+      "vocals_sisdr_db": 12.9,
+      "bass_sdr_db": null,
+      "drums_sdr_db": null,
+      "other_sdr_db": null,
+      "mean_4stem_sdr_db": null,
+      "bleed_dbfs": -116.333,
+      "wtl_vs_ramen": "0/0/12"
+    },
+    {
+      "model": "BS-RoFormer (ep_317)",
+      "stems": "2-stem",
+      "license": "Check weight terms",
+      "size_mb": 0.0,
+      "peak_vram_gb": 1.58,
+      "peak_rss_gb": 3.06,
+      "total_infer_sec": 151.63,
+      "rtf": 0.7582,
+      "vocals_sdr_db": 10.072,
+      "vocals_sdr_ci95": [
+        5.968,
+        15.281
+      ],
+      "vocals_sisdr_db": 16.764,
+      "bass_sdr_db": null,
+      "drums_sdr_db": null,
+      "other_sdr_db": null,
+      "mean_4stem_sdr_db": null,
+      "bleed_dbfs": -147.112,
+      "wtl_vs_ramen": "0/0/12"
+    }
+  ]
+}
