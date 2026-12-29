@@ -1,0 +1,37 @@
+{
+  "model_name": "SubRoformer-Eco (Ramen)",
+  "sample_rate": 48000,
+  "chunk_size": 96000,
+  "sb_factor": 60,
+  "recommended_overlap_ratio": 0.5,
+  "num_stems": 4,
+  "stems": [
+    "vocals",
+    "bass",
+    "drums",
+    "other"
+  ],
+  "dsp_precision": "fp32",
+  "dsp_safetensors_sha256": "63277a73ee8f4b107568adff372e348177fa9f49cb61bbd9065a738efc6fcc9c",
+  "buffers": {
+    "w": {
+      "shape": [
+        128,
+        48000
+      ],
+      "dtype": "torch.float32"
+    },
+    "f_center": {
+      "shape": [
+        128
+      ],
+      "dtype": "torch.float32"
+    },
+    "up": {
+      "shape": [
+        12000
+      ],
+      "dtype": "torch.float32"
+    }
+  }
+}
