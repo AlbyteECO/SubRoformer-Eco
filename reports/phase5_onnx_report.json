@@ -1,0 +1,73 @@
+{
+  "project": "SubRoformer-Eco",
+  "phase": "phase5_split_dsp_onnx_kaggle",
+  "model_winner": "Ramen (30% Base + 35% P2 + 35% 3C)",
+  "contract_input_shape": [
+    1,
+    128,
+    201,
+    128
+  ],
+  "contract_output_shape": [
+    1,
+    4,
+    128,
+    201,
+    128
+  ],
+  "opset": 17,
+  "pytorch_cpu_mean_ms": 9564.81,
+  "peak_rss_gb": 7.14,
+  "artifacts": {
+    "fp32": {
+      "file": "subroformer_eco_core_fp32.onnx",
+      "size_mb": 373.53,
+      "sha256": "434322e15710e9c61a130090e5f007ccd588d3690e2be6523ce3ca2197d69130",
+      "mean_ms": 641.8,
+      "rtf_2s": 0.3209,
+      "provider": "CUDAExecutionProvider",
+      "parity": {
+        "median_snr_db": 112.44,
+        "min_snr_db": 109.67,
+        "max_abs_err": 9.5e-05,
+        "nan_inf_count": 0
+      }
+    },
+    "fp16": {
+      "file": "subroformer_eco_core_fp16.onnx",
+      "size_mb": 187.59,
+      "sha256": "9d195ddce953be5cd8ebb1a6d68cf1d8620a9c228aba85e4dc891e032361e441",
+      "mean_ms": 253.75,
+      "rtf_2s": 0.1269,
+      "provider": "CUDAExecutionProvider",
+      "parity": {
+        "median_snr_db": 48.98,
+        "min_snr_db": 46.38,
+        "max_abs_err": 0.09922,
+        "nan_inf_count": 0
+      }
+    },
+    "int8": {
+      "file": "subroformer_eco_core_int8.onnx",
+      "size_mb": 99.72,
+      "sha256": "ee9b3fa2834081d52d17002d1ca45db724df68eccdce20199d2d07b4a5cf640a",
+      "mean_ms": 9063.73,
+      "rtf_2s": 4.5319,
+      "provider": "CPUExecutionProvider",
+      "excluded_nodes": 8,
+      "parity": {
+        "median_snr_db": 14.24,
+        "min_snr_db": 10.1,
+        "max_abs_err": 3.361558,
+        "nan_inf_count": 0
+      }
+    }
+  },
+  "efficiency": {
+    "fp16_compression_vs_fp32": 1.99,
+    "int8_compression_vs_fp32": 3.75,
+    "fp16_speedup_vs_pt_cpu": 37.69,
+    "int8_speedup_vs_pt_cpu": 1.06
+  },
+  "elapsed_sec": 791.0
+}
