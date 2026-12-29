@@ -1,0 +1,32 @@
+NOTICE — SubRoformer-Eco (AlbyteECO/SubRoformer-Eco)
+
+1. Upstream Base Model & Pretraining Provenance
+   SubRoformer-Eco is fine-tuned from `archimickey/SubRoformer`
+   (https://github.com/ArchiMickey/SubRoformer, arXiv:2611.08130v1, MIT License).
+   Per the upstream authors' documentation, the base weights
+   (`subroformer_base_4stem_1400000_ema.safetensors`) were originally pretrained
+   on MUSDB18-HQ plus internal music tracks.
+
+2. Fine-Tuning Datasets (100% Commercially Permissive, CC-BY-4.0)
+   License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   https://creativecommons.org/licenses/by/4.0/
+
+   All fine-tuning data curated by AlbyteECO used commercially permissive
+   CC-BY-4.0 datasets filtered through Food Grade Filtering (DIAMOND tier only):
+   - VocalSet — Wilkins et al. (https://zenodo.org/records/1193957, CC-BY-4.0)
+   - GuitarSet — Xi et al. (https://zenodo.org/records/3371780, CC-BY-4.0)
+   - CSTR VCTK Corpus — University of Edinburgh (CC-BY-4.0)
+   - Slakh2100 — Manilow et al. (CC-BY-4.0)
+
+   Indication of changes: Audio files were quality-filtered (DIAMOND tier),
+   resampled to 48 kHz stereo where required, windowed, and augmented during
+   fine-tuning. No raw dataset audio is redistributed in this repository.
+   No non-commercial fine-tuning datasets were introduced during fine-tuning.
+
+3. Release Artifacts & External Benchmark Contenders
+   This release is distributed under the MIT License for code, documentation,
+   and AlbyteECO fine-tuned modifications. External models referenced in
+   BENCHMARK.md (HTDemucs, Mel-Band RoFormer, BS-RoFormer) are NOT bundled or
+   redistributed here; they were executed solely for comparative evaluation.
+   Downstream users should independently verify compliance with upstream
+   base-weight provenance and dataset terms for their specific commercial use.
