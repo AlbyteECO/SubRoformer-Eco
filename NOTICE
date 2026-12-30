@@ -23,7 +23,13 @@ NOTICE — SubRoformer-Eco (AlbyteECO/SubRoformer-Eco)
    fine-tuning. No raw dataset audio is redistributed in this repository.
    No non-commercial fine-tuning datasets were introduced during fine-tuning.
 
-3. Release Artifacts & External Benchmark Contenders
+3. Authorship & Engineering Attribution
+   Training scripts, FP16 stabilization, Model Soup evaluation, Split-DSP
+   ONNX export, head-to-head benchmarking, code-generated visual diagrams,
+   and release documentation were produced by AlbyteECO in collaboration
+   with Gemini Helium.
+
+4. Release Artifacts & External Benchmark Contenders
    This release is distributed under the MIT License for code, documentation,
    and AlbyteECO fine-tuned modifications. External models referenced in
    BENCHMARK.md (HTDemucs, Mel-Band RoFormer, BS-RoFormer) are NOT bundled or
