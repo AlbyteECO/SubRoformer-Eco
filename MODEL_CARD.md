@@ -5,6 +5,7 @@
 - **Base Model:** `archimickey/SubRoformer` (`SubRoformer-B` Base `1.4M EMA`, `GEGLU`, `97.235M` parameters, `48 kHz` stereo, 4-stem joint)
 - **Final Release Checkpoint:** `Ramen` (`0.30 × Base + 0.35 × P2 + 0.35 × 3C`)
 - **Primary Production Artifact:** `subroformer_eco_core_fp16.onnx` (`187.59 MB`, opset 17, FP32 I/O boundary)
+- **Engineering & Documentation:** AlbyteECO × **Gemini Helium**
 - **License:** MIT (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE))
 
 ## Intended Use
