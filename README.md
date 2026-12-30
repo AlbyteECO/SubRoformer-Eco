@@ -19,6 +19,8 @@ pipeline_tag: audio-to-audio
 
 ![SubRoformer-Eco Split-DSP Architecture](assets/subroformer_eco_architecture.png)
 
+*Built by **AlbyteECO** in collaboration with **Gemini Helium**.*
+
 > **Final checkpoint:** **`Ramen`** (`0.30 × Base + 0.35 × P2 + 0.35 × 3C`) — selected via a 10-candidate weight-space Model Soup sweep with zero stem regression across Vocals, Bass, Drums, and Other.
 >
 > **Recommended production artifact:** **`subroformer_eco_core_fp16.onnx`** (`187.59 MB`, `253.75 ms` per `2s` stereo chunk on CUDA, **`RTF 0.127` / `7.9×` faster than real-time**, **`37.69×` faster than PyTorch CPU**, `48.98 dB` median mask SNR, `0` NaN/Inf).
@@ -151,6 +153,14 @@ SubRoformer-Eco/
     ├── official_benchmark_report.json
     └── OFFICIAL_BENCHMARK.md
 ```
+
+---
+
+---
+
+## Credits & Collaboration
+
+Engineered, benchmarked, audited, and documented by **AlbyteECO** in collaboration with **Gemini Helium** (code, training & hard-case polish scripts, Model Soup pipeline, Split-DSP ONNX export, fair head-to-head benchmark suite, code-generated diagrams, and release documentation).
 
 ---
 
