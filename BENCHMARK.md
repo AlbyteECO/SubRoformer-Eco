@@ -27,7 +27,7 @@ Half of the vocal stems in this suite come from **speech (`CSTR VCTK`)** and sol
 
 ## 3. 10-Candidate Final Model Soup Sweep (`2.0s` Frozen Holdout)
 
-| Candidate | `(Base / P1 / P2 / 3C)` | Val L1 | Vocals | Bass | Drums | Other | Mean | Bleed (dBFS) | `W/T/L` vs Base |
+| Candidate | `(Base / P1 / P2 / 3C)` | Val L1 | Vocals *(med)* | Bass *(med)* | Drums *(med)* | Other *(med)* | Mean *(all crops)* | Bleed (dBFS) | `W/T/L` vs Base |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `base` | `1.00 / 0.00 / 0.00 / 0.00` | `0.00775` | `15.581` | `13.272` | `15.224` | `17.205` | `10.743` | `-85.088` | `0/48/0` |
 | `Cheese` | `0.00 / 0.00 / 0.00 / 1.00` | `0.00568` | **`17.276`** | `14.040` | `15.458` | `17.949` | `11.600` | `-80.817` | `35/0/13` |
@@ -41,6 +41,8 @@ Half of the vocal stems in this suite come from **speech (`CSTR VCTK`)** and sol
 | **`Ramen` ★** | **`0.30 / 0.00 / 0.35 / 0.35`** | `0.00585` | `17.190` | `14.005` | `15.414` | `17.947` | `11.647` | `-82.766` | `38/0/10` |
 | `Pizza` | `0.30 / 0.10 / 0.20 / 0.40` | `0.00590` | `17.184` | `14.000` | `15.391` | `17.935` | `11.614` | `-82.750` | `38/0/10` |
 
+> **Metric definition note:** `Vocals / Bass / Drums / Other` columns report **per-stem medians** across the 48 crops (e.g., for `Ramen`, avg of medians = **`16.139 dB`**), whereas `Mean (all crops)` reports the **arithmetic mean** across all `[48, 4]` crop-stem entries (`11.647 dB`, lower because it includes quiet/empty 2.0s crop outliers). Also note that **`Noodle`** wins slightly on `Val L1`, all 4 stem medians, and `Mean (all crops)`, while **`Ramen`** wins on bleed (`-82.77` vs `-82.29 dBFS`) and win count (`38/0/10` vs `37/0/11`).
+
 ## 4. Split-DSP ONNX Parity (`10× batch=1 + 2× batch=2`)
 
 | Format | Size (MB) | Compression | Provider | Mean (`2s`) | `RTF` | Median SNR | Min SNR | `NaN/Inf` |
@@ -49,4 +51,4 @@ Half of the vocal stems in this suite come from **speech (`CSTR VCTK`)** and sol
 | **`FP16 ONNX` ★** | **`187.59`** | **`1.99×`** | `CUDAExecutionProvider` | **`253.75 ms`** | **`0.1269`** | **`48.98 dB`** | **`46.38 dB`** | **`0`** |
 | `INT8 ONNX` *(exp.)* | `99.72` | `3.75×` | `CPUExecutionProvider` | `9,063.73 ms` | `4.5319` | `14.24 dB` | `10.10 dB` | `0` |
 
-*(PyTorch CPU baseline: `9,564.81 ms` → `FP16 ONNX` delivers **`37.69×` speedup**.)*
+*(Same-GPU comparison: `FP16 ONNX` `253.75 ms` vs `FP32 ONNX` `641.80 ms` = **`2.53×` speedup** on CUDA. PyTorch CPU reference is `9,564.81 ms` — cross-device ratios are intentionally omitted from headlines.)*
