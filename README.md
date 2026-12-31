@@ -15,25 +15,25 @@ pipeline_tag: audio-to-audio
 
 # SubRoformer-Eco (`AlbyteECO/SubRoformer-Eco`)
 
-**Production-hardened, commercially permissive fine-tune of `SubRoformer-B` (`97.2M` parameters) engineered for low-memory 4-stem separation and scalable Rust (`ort` + `rustfft`) Split-DSP deployment.**
+**Low-memory 4-stem `SubRoformer-B` (`97.2M` parameters) fine-tune (`CC-BY-4.0` fine-tuning data on top of `MUSDB18-HQ`-pretrained upstream base weights; see [`NOTICE`](NOTICE)) with Split-DSP `FP16` ONNX export for Rust (`ort` + `rustfft`).**
 
 ![SubRoformer-Eco Split-DSP Architecture](assets/subroformer_eco_architecture.png)
 
 *Built by **AlbyteECO** in collaboration with **Gemini Helium**.*
 
-> **Final checkpoint:** **`Ramen`** (`0.30 × Base + 0.35 × P2 + 0.35 × 3C`) — selected via a 10-candidate weight-space Model Soup sweep with zero stem regression across Vocals, Bass, Drums, and Other.
+> **Final checkpoint:** **`Ramen`** (`0.30 × Base + 0.35 × P2 + 0.35 × 3C`) — selected via a bleed-penalized 10-candidate Model Soup sweep (`38/0/10` vs Base; note that `Noodle` scores slightly higher on raw `Val L1` and individual stem medians, while `Ramen` achieves `0.48 dB` lower instrumental bleed and 1 extra win — see [`BENCHMARK.md`](BENCHMARK.md)).
 >
-> **Recommended production artifact:** **`subroformer_eco_core_fp16.onnx`** (`187.59 MB`, `253.75 ms` per `2s` stereo chunk on CUDA, **`RTF 0.127` / `7.9×` faster than real-time**, **`37.69×` faster than PyTorch CPU**, `48.98 dB` median mask SNR, `0` NaN/Inf).
+> **Recommended production artifact:** **`subroformer_eco_core_fp16.onnx`** (`187.59 MB`, `253.75 ms` per `2s` stereo chunk on CUDA, **`RTF 0.127` / `7.9×` faster than real-time**, **`2.53×` faster than `FP32 ONNX` on the same CUDA GPU**, `48.98 dB` median mask SNR, `0` NaN/Inf).
 
 ---
 
 ## Highlights
 
 - **4-stem joint separation (`48 kHz` stereo):** `vocals`, `bass`, `drums`, and `other`.
-- **Clean gain across every stem:** Beats upstream `SubRoformer-B` Base `1.4M EMA` **`12/0/0`** on the multi-window `44.1 kHz` head-to-head suite (`Vocals SDR +4.69 dB`, `Mean 4-Stem +2.09 dB`, `Other +2.13 dB`, `Drums +0.90 dB`, `Bass +0.64 dB`).
+- **Verified in-domain gain over Base:** Beats upstream `SubRoformer-B` Base `1.4M EMA` **`12/0/0`** on our held-out in-domain `44.1 kHz` suite (`Vocals SI-SDR +0.61 dB`, `Vocals SDR +4.69 dB`, `Mean 4-Stem +2.09 dB`, `Other +2.13 dB`, `Drums +0.90 dB`, `Bass +0.64 dB`). *Not yet evaluated on the 50-song `MUSDB18-HQ` commercial test set.*
 - **Lowest CPU memory footprint in benchmark:** **`1.94 GiB` Peak RSS** and **`0.92 GB` Peak VRAM** on Tesla T4.
 - **Exact Split-DSP ONNX contract:** Real-valued `MaskNetwork` (`[B, 128, T, 128] → [B, 4, 128, T, 128]`, opset 17, FP32 I/O boundary) paired with exported `dsp.safetensors` (`23.48 MB`) for standalone Rust `rustfft` FP32 analysis/synthesis.
-- **Transparent provenance:** 100% of our fine-tuning pipeline uses commercially permissive **`CC-BY-4.0`** sources curated with **Food Grade Filtering (`DIAMOND`-only)**. See [`NOTICE`](NOTICE) for full upstream base-weight provenance.
+- **Transparent provenance:** Fine-tuning uses **`CC-BY-4.0`** sources curated with **Food Grade Filtering (`DIAMOND`-only)**; upstream base weights (`archimickey/SubRoformer`) were pretrained by their authors on `MUSDB18-HQ` + internal tracks. See [`NOTICE`](NOTICE) before commercial deployment.
 
 ---
 
@@ -59,7 +59,7 @@ flowchart LR
 
 ![SubRoformer-Eco Benchmark & ONNX Efficiency](assets/subroformer_eco_benchmarks.png)
 
-All five models were evaluated on the **exact same frozen held-out suite** (`12 × 10s` mixed tracks + `8 × 10s` instrumental-only bleed tracks), polyphase-resampled to a common **`44.1 kHz` scoring rate**, with silent-window masking (`RMS < 1e-4`), zero post-processing gain hacks, and isolated GPU/CPU memory measurements.
+All five models were evaluated on the **exact same frozen in-domain held-out suite** (`12 × 10s` mixed tracks + `8 × 10s` instrumental-only bleed tracks from `VocalSet`, `CSTR VCTK`, and `Slakh2100`), polyphase-resampled to a common **`44.1 kHz` scoring rate**, with silent-window masking (`RMS < 1e-4`), zero post-processing gain hacks, and isolated GPU/CPU memory measurements.
 
 | Model | Stems | Vocals SDR (dB) | `SI-SDR` (dB) | Mean 4-Stem | Bleed (dBFS) | RTF (`T4`) | Peak VRAM | Peak RSS | `W/T/L` vs `Ramen` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -69,7 +69,7 @@ All five models were evaluated on the **exact same frozen held-out suite** (`12 
 | `Mel-Band RoFormer (Kim)` | `2-stem` | `0.102` | `12.900` | — | `-116.333` | `0.2566` | `1.87 GB` | `3.06 GiB` | `0/0/12` |
 | `BS-RoFormer (ep_317)` | `2-stem` | `10.072` | `16.764` | — | **`-147.112`** | `0.7582` | `1.58 GB` | `3.06 GiB` | `0/0/12` |
 
-> **Honest evaluation note:** Our held-out suite mixes singing (`VocalSet`), speech (`CSTR VCTK`), and multi-instrument backing (`Slakh2100`). Singing-only models such as `Mel-Band RoFormer` and `HTDemucs` tend to suppress non-singing speech segments, driving their `Vocals SDR` down on speech-bearing tracks. The cleanest apples-to-apples comparison is **`Ramen` vs `SubRoformer-B Base`** (`+4.69 dB` Vocals, `+2.09 dB` Mean 4-Stem, `12/0/0`). See [`BENCHMARK.md`](BENCHMARK.md) for full confidence intervals and methodology.
+> **Honest evaluation note:** Our held-out suite mixes singing (`VocalSet`), speech (`CSTR VCTK`), and multi-instrument backing (`Slakh2100`). Singing-only models such as `Mel-Band RoFormer` and `HTDemucs` tend to suppress non-singing speech segments, driving their `Vocals SDR` down on speech-bearing tracks. The cleanest apples-to-apples comparison is **`Ramen` vs `SubRoformer-B Base`** (`+0.61 dB` `SI-SDR`, `+4.69 dB` `SDR`, `+2.09 dB` Mean 4-Stem, `12/0/0`). Do **not** generalize these figures to commercial `MUSDB18-HQ` singing-only benchmarks without running the 50-song `MUSDB18-HQ` test set. Also note PyTorch end-to-end `T4` `RTF` is `1.50` vs `HTDemucs` `0.22`. See [`BENCHMARK.md`](BENCHMARK.md) for full confidence intervals and methodology.
 
 ---
 
