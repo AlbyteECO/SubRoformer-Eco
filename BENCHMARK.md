@@ -43,12 +43,15 @@ Half of the vocal stems in this suite come from **speech (`CSTR VCTK`)** and sol
 
 > **Metric definition note:** `Vocals / Bass / Drums / Other` columns report **per-stem medians** across the 48 crops (e.g., for `Ramen`, avg of medians = **`16.139 dB`**), whereas `Mean (all crops)` reports the **arithmetic mean** across all `[48, 4]` crop-stem entries (`11.647 dB`, lower because it includes quiet/empty 2.0s crop outliers). Also note that **`Noodle`** wins slightly on `Val L1`, all 4 stem medians, and `Mean (all crops)`, while **`Ramen`** wins on bleed (`-82.77` vs `-82.29 dBFS`) and win count (`38/0/10` vs `37/0/11`).
 
-## 4. Split-DSP ONNX Parity (`10× batch=1 + 2× batch=2`)
+## 4. Split-DSP ONNX End-to-End Parity (`onnxslim` v2, `3× 2.0s demo/test.wav` slices)
 
-| Format | Size (MB) | Compression | Provider | Mean (`2s`) | `RTF` | Median SNR | Min SNR | `NaN/Inf` |
-| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `FP32 ONNX` | `373.53` | `1.00×` | `CUDAExecutionProvider` | `641.80 ms` | `0.3209` | `112.44 dB` | `109.67 dB` | `0` |
-| **`FP16 ONNX` ★** | **`187.59`** | **`1.99×`** | `CUDAExecutionProvider` | **`253.75 ms`** | **`0.1269`** | **`48.98 dB`** | **`46.38 dB`** | **`0`** |
-| `INT8 ONNX` *(exp.)* | `99.72` | `3.75×` | `CPUExecutionProvider` | `9,063.73 ms` | `4.5319` | `14.24 dB` | `10.10 dB` | `0` |
+Full machine-readable report: [`reports/prod_export_report.json`](reports/prod_export_report.json). All variants were reconstructed end-to-end through exact FP32 polyphase analysis/synthesis (`dsp.safetensors`).
 
-*(Same-GPU comparison: `FP16 ONNX` `253.75 ms` vs `FP32 ONNX` `641.80 ms` = **`2.53×` speedup** on CUDA. PyTorch CPU reference is `9,564.81 ms` — cross-device ratios are intentionally omitted from headlines.)*
+| Format | Size (MB) | vs `FP32` | Provider | Mean (`2s`) | `RTF` | Mask SNR | End-to-End Wav SNR *(med / min)* | `NaN/Inf` | Status |
+| :--- | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `FP32 ONNX` (`onnxslim`) | `373.81` | `1.00×` | `CUDAExecutionProvider` | `601.85 ms` | `0.3009` | `114.87 dB` | **`126.49 / 124.97 dB`** | `0` | Production |
+| **`FP16 ONNX` (`onnxslim`) ★** | **`187.95`** | **`1.99×`** | `CUDAExecutionProvider` | **`250.58 ms`** | **`0.1253`** | **`49.81 dB`** | **`63.36 / 62.14 dB`** | **`0`** | **Production ★** |
+| `INT8-PC ONNX` *(exp.)* | `99.35` | `3.76×` | `CPUExecutionProvider` | `6,915.97 ms` | `3.4580` | `13.81 dB` | `25.56 / 17.80 dB` | `0` | Experimental |
+| `Q4-WO ONNX` *(exp.)* | `64.24` | `5.82×` | `CPUExecutionProvider` | `9,137.63 ms` | `4.5688` | `11.41 dB` | `23.71 / 19.83 dB` | `0` | Experimental |
+
+*(Same-GPU comparison: `FP16 ONNX` `250.58 ms` vs `FP32 ONNX` `601.85 ms` = **`2.40×` speedup** on CUDA. `INT8-PC` improves CPU latency by **`23.7%`** over the legacy v1 dynamic INT8 export (`9,063.73 → 6,915.97 ms`), but both `INT8-PC` and `Q4-WO` remain in `experimental/` due to degraded waveform parity without calibration/QAT. Cross-device GPU-vs-CPU ratios are intentionally omitted from headlines.)*
