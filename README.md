@@ -23,7 +23,7 @@ pipeline_tag: audio-to-audio
 
 > **Final checkpoint:** **`Ramen`** (`0.30 × Base + 0.35 × P2 + 0.35 × 3C`) — selected via a bleed-penalized 10-candidate Model Soup sweep (`38/0/10` vs Base; note that `Noodle` scores slightly higher on raw `Val L1` and individual stem medians, while `Ramen` achieves `0.48 dB` lower instrumental bleed and 1 extra win — see [`BENCHMARK.md`](BENCHMARK.md)).
 >
-> **Recommended production artifact:** **`subroformer_eco_core_fp16.onnx`** (`187.59 MB`, `253.75 ms` per `2s` stereo chunk on CUDA, **`RTF 0.127` / `7.9×` faster than real-time**, **`2.53×` faster than `FP32 ONNX` on the same CUDA GPU**, `48.98 dB` median mask SNR, `0` NaN/Inf).
+> **Recommended production artifact:** **`subroformer_eco_core_fp16.onnx`** (`onnxslim` v2, `187.95 MB`, `250.58 ms` per `2s` stereo chunk on CUDA, **`RTF 0.1253` / `8.0×` faster than real-time**, **`2.40×` faster than `FP32 ONNX` on the same CUDA GPU**, **`63.36 dB` median end-to-end waveform SNR**, `0` NaN/Inf).
 
 ---
 
@@ -44,7 +44,7 @@ pipeline_tag: audio-to-audio
 ```mermaid
 flowchart LR
     A["48 kHz Stereo Audio<br/>[B, 2, 96000]"] --> B["FP32 Polyphase Analysis<br/>dsp.safetensors / rustfft"]
-    B -->|"float32 [B, 128, T, 128]"| C["FP16 ONNX MaskNetwork<br/>187.59 MB · RTF 0.127"]
+    B -->|"float32 [B, 128, T, 128]"| C["FP16 ONNX MaskNetwork<br/>187.95 MB · RTF 0.125"]
     C -->|"float32 [B, 4, 128, T, 128]"| D["FP32 Synthesis & OLA<br/>0-sample drift"]
     B -.->|"exact FP32 residual"| D
     D --> E["Vocals"]
@@ -75,12 +75,13 @@ All five models were evaluated on the **exact same frozen in-domain held-out sui
 
 ## Split-DSP ONNX Artifacts & Efficiency
 
-| Artifact | Location | Size | vs `FP32` | Mean Latency (`2s`) | `RTF` (`2s`) | Median Mask SNR | `NaN/Inf` | Status |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `subroformer_eco_final_v2.safetensors` | `weights/` | `395.40 MB` | — | `9,564.81 ms` *(CPU)* | `4.782×` | *(Reference)* | `0` | PyTorch Master |
-| `subroformer_eco_core_fp32.onnx` | `onnx/` | `373.53 MB` | `1.00×` | `641.80 ms` *(CUDA)* | `0.321×` | **`112.44 dB`** | `0` | Parity Reference |
-| **`subroformer_eco_core_fp16.onnx`** | `onnx/` | **`187.59 MB`** | **`1.99×`** | **`253.75 ms` *(CUDA)*** | **`0.127×`** | **`48.98 dB`** | **`0`** | **Production ★** |
-| `subroformer_eco_core_int8.onnx` | `experimental/` | `99.72 MB` | `3.75×` | `9,063.73 ms` *(CPU)* | `4.532×` | `14.24 dB` | `0` | Experimental |
+| Artifact | Location | Size | vs `FP32` | Mean Latency (`2s`) | `RTF` (`2s`) | Mask SNR | End-to-End Wav SNR *(med / min)* | `NaN/Inf` | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `subroformer_eco_final_v2.safetensors` | `weights/` | `395.45 MB` | — | `9,564.81 ms` *(CPU)* | `4.782×` | *(Ref)* | *(Ref)* | `0` | PyTorch Master |
+| `subroformer_eco_core_fp32.onnx` | `onnx/` | `373.81 MB` | `1.00×` | `601.85 ms` *(CUDA)* | `0.301×` | `114.87 dB` | **`126.49 / 124.97 dB`** | `0` | Production |
+| **`subroformer_eco_core_fp16.onnx`** | `onnx/` | **`187.95 MB`** | **`1.99×`** | **`250.58 ms` *(CUDA)*** | **`0.125×`** | **`49.81 dB`** | **`63.36 / 62.14 dB`** | **`0`** | **Production ★** |
+| `subroformer_eco_core_int8_pc.onnx` | `experimental/` | `99.35 MB` | `3.76×` | `6,915.97 ms` *(CPU)* | `3.458×` | `13.81 dB` | `25.56 / 17.80 dB` | `0` | Experimental |
+| `subroformer_eco_core_q4_wo.onnx` | `experimental/` | `64.24 MB` | `5.82×` | `9,137.63 ms` *(CPU)* | `4.569×` | `11.41 dB` | `23.71 / 19.83 dB` | `0` | Experimental |
 
 *Companion DSP filterbank state:* `dsp.safetensors` (`23.48 MB`) + `dsp_buffers.json`.
 
@@ -92,7 +93,7 @@ A few hard-won lessons from building `SubRoformer-Eco` that rarely show up in st
 
 1. **O(1) tar byte-offset streaming beats in-memory pools:** Decoding full multi-minute stems into host RAM across DDP ranks triggers OOM kills quickly on commodity cloud nodes. Indexing `(tar_path, offset_data, size)` once at startup and seeking directly to random `2.0s` windows keeps RAM flat under `2 GB`.
 2. **Native PyTorch `FP16` export beats graph converters on `RMSNorm`:** Post-export converters (`onnxconverter_common.float16`) repeatedly introduced mixed `float`/`float16` `Mul` mismatches inside `RMSNorm`. Exporting a thin FP32-I/O wrapper (`features.half() → predict_mask → .float()`) produced a clean, type-consistent opset-17 graph with **`48.98 dB`** median mask SNR and **`0` NaN/Inf**.
-3. **Why selective `INT8` lives in `experimental/`:** Even while protecting `mask_head`, `to_mask`, `final_proj`, `output_proj`, and boundary `MatMul` nodes (`excluded=8`), dynamic `INT8` weight quantization lowered median mask SNR to **`14.24 dB`** and stayed slow on CPU (`9.06s` per `2s` chunk). For real audio quality, **`FP16 ONNX` (`187.59 MB`, `253.75 ms`, `48.98 dB`)** is strictly superior.
+3. **Why `INT8-PC` and `Q4-WO` live in `experimental/`:** Even with `quant_pre_process`, `per_channel=True`, and `10` excluded boundary/mask nodes, uncalibrated dynamic `INT8` yields **`25.56 dB` median WavSNR** (`17.80 dB` min, `6.92s` CPU) and `Q4-WO` yields **`23.71 dB`** (`19.83 dB` min, `9.14s` CPU). For clean audio quality, **`FP16 ONNX` (`187.95 MB`, `250.58 ms` CUDA, `63.36 dB` WavSNR)** is strictly superior.
 4. **Hard-case polish `FP16` stability:** Resuming fine-tuning with a strong silent-vocal bleed penalty caused `GradScaler` overflow storms under default `init_scale=65536.0` and `1e-12` RMS epsilons. Lowering `init_scale=2048.0`, smoothing silent RMS to `1e-7`, and tracking *consecutive* skips instead of cumulative skips eliminated crashes cleanly.
 5. **10-candidate Model Soup (`Ramen`) caught the Pareto peak:** Stretching the `Base` anchor weight from `0.15 → 0.55` confirmed that quality peaks around **`0.30 × Base + 0.35 × P2 + 0.35 × 3C`** (`Ramen`), beating every single individual checkpoint on balanced 4-stem quality and win rate.
 
@@ -151,6 +152,7 @@ SubRoformer-Eco/
     ├── phase4_v2_soup_report.json
     ├── phase5_onnx_report.json
     ├── official_benchmark_report.json
+    ├── prod_export_report.json
     └── OFFICIAL_BENCHMARK.md
 ```
 
