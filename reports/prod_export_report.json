@@ -1,0 +1,56 @@
+{
+  "project": "SubRoformer-Eco",
+  "phase": "production_model_family_export",
+  "peak_rss_gb": 6.09,
+  "elapsed_sec": 743.4,
+  "artifacts": {
+    "fp32": {
+      "file": "subroformer_eco_core_fp32.onnx",
+      "size_mb": 373.81,
+      "sha256": "ffa6474c1efbe818b0b05258e5edd4129e975309ec3fc85f9f420d9dcd88d0ce",
+      "provider": "CUDAExecutionProvider",
+      "mean_ms_2s": 601.85,
+      "rtf_2s": 0.3009,
+      "median_mask_snr_db": 114.87,
+      "median_waveform_snr_db": 126.49,
+      "min_waveform_snr_db": 124.97,
+      "nan_inf_count": 0
+    },
+    "fp16": {
+      "file": "subroformer_eco_core_fp16.onnx",
+      "size_mb": 187.95,
+      "sha256": "287870c87170e4c2be9386c3473d21c37ff0520e50ed44b7344d1bc3b22fb2dd",
+      "provider": "CUDAExecutionProvider",
+      "mean_ms_2s": 250.58,
+      "rtf_2s": 0.1253,
+      "median_mask_snr_db": 49.81,
+      "median_waveform_snr_db": 63.36,
+      "min_waveform_snr_db": 62.14,
+      "nan_inf_count": 0
+    },
+    "int8_pc": {
+      "file": "subroformer_eco_core_int8_pc.onnx",
+      "size_mb": 99.35,
+      "sha256": "f1b346f897ac9f20c7ed4babde81d8572facc2bb2b556b3c3607ddedecd6f57d",
+      "provider": "CPUExecutionProvider",
+      "mean_ms_2s": 6915.97,
+      "rtf_2s": 3.458,
+      "median_mask_snr_db": 13.81,
+      "median_waveform_snr_db": 25.56,
+      "min_waveform_snr_db": 17.8,
+      "nan_inf_count": 0
+    },
+    "q4_wo": {
+      "file": "subroformer_eco_core_q4_wo.onnx",
+      "size_mb": 64.24,
+      "sha256": "f200b4c12af4bed33d3122789e4c3ab35994958501678cbe428e40ca5c875f8c",
+      "provider": "CPUExecutionProvider",
+      "mean_ms_2s": 9137.63,
+      "rtf_2s": 4.5688,
+      "median_mask_snr_db": 11.41,
+      "median_waveform_snr_db": 23.71,
+      "min_waveform_snr_db": 19.83,
+      "nan_inf_count": 0
+    }
+  }
+}
