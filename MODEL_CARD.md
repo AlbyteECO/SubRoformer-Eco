@@ -15,7 +15,9 @@
 
 ## Out-of-Scope / Known Limitations
 - **Experimental `INT8` quality:** `experimental/subroformer_eco_core_int8.onnx` (`99.72 MB`) drops median mask SNR to `14.24 dB` and is **not recommended** for mastering or high-fidelity vocal extraction. Use `FP16 ONNX` (`187.59 MB`, `48.98 dB`).
-- **Evaluation domain caveat:** Reported multi-window benchmark improvements (`+4.69 dB` Vocals SDR, `+2.09 dB` Mean 4-Stem vs `Base`) are measured on held-out segments from our `CC-BY-4.0` evaluation suite (`VocalSet`, `CSTR VCTK`, `Slakh2100`), not on commercial `MUSDB18-HQ` test songs.
+- **Evaluation domain caveat:** Reported multi-window benchmark improvements (`+0.61 dB` Vocals `SI-SDR`, `+4.69 dB` Vocals `SDR`, `+2.09 dB` Mean 4-Stem vs `Base`) are measured on **in-domain** held-out segments (`VocalSet`, `CSTR VCTK`, `Slakh2100`), **not** on commercial `MUSDB18-HQ` test songs.
+- **Model Soup trade-off (`Ramen` vs `Noodle`):** On the 48-crop `2.0s` holdout, `Noodle` scored slightly higher on `Val L1` (`0.00574` vs `0.00585`), all 4 stem medians, and `Mean (all crops)` (`11.663` vs `11.647`). `Ramen` was selected by our bleed-penalized objective (`-82.77` vs `-82.29 dBFS` bleed, `38/0/10` vs `37/0/11` wins vs Base).
+- **End-to-end PyTorch speed:** On Tesla T4, PyTorch `separate_audio` runs at `RTF 1.50` (vs `HTDemucs` `0.22`); the Split-DSP `FP16 ONNX` neural core alone runs at `253.75 ms` per `2.0s` chunk (`RTF 0.127`, `2.53×` faster than `FP32 ONNX` on the same GPU).
 - **Silent-floor nuance:** `BS-RoFormer` and `Mel-Band RoFormer` achieve deeper absolute silence on instrumental-only clips (`-147.11 dBFS` / `-116.33 dBFS`) than `Ramen` (`-82.41 dBFS`), though `-82.41 dBFS` remains well below typical audible noise floors.
 
 ## Training & Data Hygiene
